@@ -1,0 +1,14 @@
+version: "3"
+services:
+  scraper:
+    build: .
+    container_name: scraper
+    restart: always
+    environment:
+      BASE_URL: "http://tuequipo.local"
+      USERNAME: "admin"
+      PASSWORD: "1234"
+      MQTT_BROKER: "192.168.1.10"
+      MQTT_PORT: 1883
+      MQTT_BASE_TOPIC: "casa/switch"
+      INTERVAL: 60
