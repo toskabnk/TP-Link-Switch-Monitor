@@ -41,13 +41,21 @@ def iniciar_driver():
     return driver
 
 def login(driver):
-    driver.get(BASE_URL)
-    time.sleep(1)
-    driver.find_element(By.NAME, "username").send_keys(USERNAME)
-    driver.find_element(By.NAME, "password").send_keys(PASSWORD)
-    driver.find_element(By.NAME, "logon").click()
-    time.sleep(2)
-    print("[OK] Login realizado")
+    try:
+        driver.get(BASE_URL)
+        time.sleep(1)
+        driver.find_element(By.NAME, "username").send_keys(USERNAME)
+        driver.find_element(By.NAME, "password").send_keys(PASSWORD)
+        driver.find_element(By.NAME, "logon").click()
+        time.sleep(2)
+        print("[OK] Login realizado")
+    except Exception as e:
+        print(f"[ERROR Selenium] {e}. Intentando logout y re-login...")
+        driver.switch_to.default_content()
+        driver.switch_to.frame("bottomLeftFrame")
+        driver.find_element(By.LINK_TEXT, "Logout").click()
+        time.sleep(2)
+        login(driver)
 
 def click_monitoring(driver):
     driver.switch_to.default_content()

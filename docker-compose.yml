@@ -4,6 +4,9 @@ services:
     build: .
     container_name: scraper
     restart: always
+    tmpfs:
+      - /tmp:size=512m
+    shm_size: 1g
     environment:
       BASE_URL: "http://tuequipo.local"
       USERNAME: "admin"
@@ -12,3 +15,8 @@ services:
       MQTT_PORT: 1883
       MQTT_BASE_TOPIC: "casa/switch"
       INTERVAL: 60
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
